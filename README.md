@@ -1,50 +1,246 @@
-# Welcome to your Expo app 👋
+# 📱 DigiLocker Replica – Mobile App + Backend
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A fully functional DigiLocker-style digital document wallet built using:
 
-## Get started
+- **Expo React Native (TypeScript)**
+- **Flask Backend (Python)**
+- **Firebase Firestore**
+- **Twilio Verify API (OTP Login)**
+- **Pinata IPFS (Document Storage)**
 
-1. Install dependencies
+Users can register/login using OTP, upload & fetch certificates, and download files securely—similar to DigiLocker.
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+## 🚀 Features
 
-   ```bash
-   npx expo start
-   ```
+### 👤 User Authentication
+- Mobile number login  
+- OTP verification (Twilio Verify API)  
+- No username/password needed  
 
-In the output, you'll find options to open the app in a
+### 📄 Certificate Storage
+- Add Aadhaar, PAN, Degree, and other certificates  
+- Upload documents to **Pinata IPFS**  
+- View or download certificates  
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### 📱 Mobile App Features
+- Beautiful blue theme  
+- Expo Router navigation  
+- Bottom tab bar:
+  - Home
+  - Search
+  - Issued Documents
+  - Profile
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### ☁ Backend Features
+- Flask REST API  
+- Firestore database  
+- Twilio OTP verification  
+- Render hosting ready  
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## 🖥️ Tech Stack
 
-```bash
-npm run reset-project
+### **Frontend (Mobile App)**
+- Expo React Native  
+- TypeScript  
+- Expo Router  
+- AsyncStorage  
+- Axios  
+
+### **Backend**
+- Python Flask  
+- Firebase Admin SDK  
+- Twilio Verify API  
+- Flask-CORS  
+
+### **Others**
+- IPFS via Pinata  
+- Render for backend hosting  
+
+---
+
+## 📁 Frontend Project Structure
+
+```
+app/
+ ├── (tabs)/
+ │    ├── index.tsx
+ │    ├── HomeScreen.tsx
+ │    ├── SearchScreen.tsx
+ │    ├── IssuedScreen.tsx
+ │    └── MenuScreen.tsx
+ ├── components/
+ │    └── BlueHeader.tsx
+ ├── RegisterScreen.tsx
+ ├── RegisterOTP.tsx
+ ├── LoginScreen.tsx
+ ├── LoginOTP.tsx
+ ├── api.ts
+ ├── theme.ts
+ ├── _layout.tsx
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+# 🔧 Backend API Endpoints
 
-To learn more about developing your project with Expo, look at the following resources:
+### **Register User (Send OTP)**  
+```
+POST /register
+{
+  "name": "Sanjay",
+  "phone": "+91XXXXXXXXXX"
+}
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### **Verify Registration OTP**  
+```
+POST /register/verify-otp
+{
+  "phone": "+91XXXXXXXXXX",
+  "otp": "123456"
+}
+```
 
-## Join the community
+### **Login (Send OTP)**  
+```
+POST /login
+{
+  "phone": "+91XXXXXXXXXX"
+}
+```
 
-Join our community of developers creating universal apps.
+### **Verify Login OTP**  
+```
+POST /login/verify-otp
+{
+  "phone": "+91XXXXXXXXXX",
+  "otp": "xxxxxx"
+}
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### **Add Certificate**
+```
+POST /certificate/add
+Headers: { "X-User-Phone": "+91XXXXXXXXXX" }
+
+Body:
+{
+  "certificate_type": "ID Card",
+  "certificate_name": "Aadhaar",
+  "holder_name": "Sanjay",
+  "identifier_number": "XXXX-XXXX-XXXX",
+  "ipfs_url": "https://gateway.pinata.cloud/ipfs/..."
+}
+```
+
+### **Get Certificates**
+```
+GET /certificate/get/<mobile>
+```
+
+---
+
+## 🛠 Backend – Run Locally
+
+```
+pip install -r requirements.txt
+python app.py
+```
+
+---
+
+## 📱 Frontend – Run Locally
+
+```
+npm install
+npx expo start
+```
+
+or
+
+```
+yarn install
+expo start
+```
+
+---
+
+## 📦 Generate APK (Android)
+
+Install EAS CLI:
+
+```
+npm install -g eas-cli
+```
+
+Configure EAS:
+
+```
+eas build:configure
+```
+
+Build APK:
+
+```
+eas build -p android --profile preview
+```
+
+---
+
+## 🔐 Environment Variables
+
+```
+TWILIO_ACCOUNT_SID=
+TWILIO_AUTH_TOKEN=
+TWILIO_VERIFY_SID=
+```
+
+_Do not commit these to GitHub._
+
+---
+
+## 🤖 .gitignore (Recommended)
+
+```
+node_modules/
+.expo/
+.expo-shared/
+dist/
+web-build/
+build/
+.cache/
+android/
+ios/
+AppData/
+appdata/
+APPDATA/
+.env
+serviceAccountKey.json
+google-services.json
+GoogleService-Info.plist
+```
+
+---
+
+## 👨‍💻 Developer
+
+**Sanjay M**  
+📍 India  
+🚀 Full Stack Mobile + AI Developer  
+
+---
+
+## ⭐ Git Commands
+
+```
+git init
+git add .
+git commit -m "Initial DigiLocker Replica"
+git branch -M main
+git remote add origin https://github.com/<your-username>/<repo-name>.git
+git push -u origin main
+```
