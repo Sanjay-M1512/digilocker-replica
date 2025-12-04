@@ -65,6 +65,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     marginTop: 15,
+    color: "#000",
   },
   btn: {
     backgroundColor: colors.primary,

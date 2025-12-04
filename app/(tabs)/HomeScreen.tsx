@@ -60,7 +60,12 @@ export default function HomeScreen() {
         {/* Search Bar */}
         <View style={styles.searchBar}>
           <Ionicons name="search" size={20} color="#777" />
-          <TextInput placeholder="Search documents" style={styles.searchInput} />
+          <TextInput
+            placeholder="Search documents"
+            placeholderTextColor="#777"   // ← ADD THIS
+            style={styles.searchInput}
+            color="#000"                // ← AND ADD THIS
+          />
         </View>
 
         {/* Your Documents Section */}

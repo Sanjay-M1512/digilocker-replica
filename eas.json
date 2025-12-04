@@ -3,6 +3,7 @@
     "version": ">= 16.20.1",
     "appVersionSource": "remote"
   },
+
   "build": {
     "development": {
       "developmentClient": true,
@@ -10,13 +11,14 @@
     },
 
     "preview": {
+      "distribution": "internal",
       "android": {
         "buildType": "apk"
-      },
-      "distribution": "internal"
+      }
     },
 
     "production": {
+      "distribution": "store",
       "autoIncrement": true,
       "android": {
         "buildType": "app-bundle"

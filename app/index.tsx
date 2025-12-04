@@ -6,7 +6,7 @@ export default function Index() {
   return (
     <View style={{ flex: 1, justifyContent: "center", padding: 30 }}>
       <Text style={{ fontSize: 32, fontWeight: "800", color: colors.primary }}>
-        DigiLocker Blue
+        DigiLocker
       </Text>
 
       <Link href="/RegisterScreen" asChild>

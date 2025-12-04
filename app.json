@@ -4,7 +4,7 @@
     "slug": "digilocker-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/app-icon.png",
     "scheme": "digilockerapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -50,6 +50,12 @@
       "eas": {
         "projectId": "31f2faa7-243e-4e79-81be-ed7b6c124a62"
       }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/31f2faa7-243e-4e79-81be-ed7b6c124a62"
     }
   }
 }
