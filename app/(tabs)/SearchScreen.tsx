@@ -10,16 +10,25 @@ import {
 import BlueHeader from "../components/BlueHeader";
 import { Ionicons } from "@expo/vector-icons";
 import { colors } from "../../theme";
+import { useRouter } from "expo-router";
 
 export default function SearchScreen() {
   const [query, setQuery] = useState("");
+  const router = useRouter();
+
+  const openCategory = (category: string) => {
+    router.push({
+      pathname: "/CategoryScreen",   // ⭐ corrected (outside tabs)
+      params: { category },
+    });
+  };
 
   return (
     <View style={{ flex: 1 }}>
       <BlueHeader title="Search" subtitle="Find your documents" />
 
       <ScrollView style={styles.container}>
-        
+
         {/* Search Bar */}
         <View style={styles.searchBar}>
           <Ionicons name="search" size={20} color="#777" />
@@ -52,25 +61,44 @@ export default function SearchScreen() {
         </View>
 
         {/* Categories */}
-        <Text style={[styles.subHeading, { marginTop: 15 }]}>Categories</Text>
+        <Text style={[styles.subHeading, { marginTop: 15 }]}>
+          Categories
+        </Text>
 
         <View style={styles.grid}>
-          <TouchableOpacity style={styles.gridItem}>
+
+          {/* Identity */}
+          <TouchableOpacity
+            style={styles.gridItem}
+            onPress={() => openCategory("identity")}
+          >
             <Ionicons name="id-card" size={28} color={colors.primary} />
             <Text style={styles.gridText}>Identity</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.gridItem}>
+          {/* Education */}
+          <TouchableOpacity
+            style={styles.gridItem}
+            onPress={() => openCategory("education")}
+          >
             <Ionicons name="school" size={28} color={colors.primary} />
             <Text style={styles.gridText}>Education</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.gridItem}>
+          {/* NCVET */}
+          <TouchableOpacity
+            style={styles.gridItem}
+            onPress={() => openCategory("ncvet")}
+          >
             <Ionicons name="briefcase" size={28} color={colors.primary} />
-            <Text style={styles.gridText}>Employment</Text>
+            <Text style={styles.gridText}>NCVET</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.gridItem}>
+          {/* Others */}
+          <TouchableOpacity
+            style={styles.gridItem}
+            onPress={() => openCategory("others")}
+          >
             <Ionicons name="document-text" size={28} color={colors.primary} />
             <Text style={styles.gridText}>Others</Text>
           </TouchableOpacity>
@@ -81,10 +109,7 @@ export default function SearchScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    padding: 18,
-    marginTop: -10,
-  },
+  container: { padding: 18, marginTop: -10 },
 
   searchBar: {
     flexDirection: "row",

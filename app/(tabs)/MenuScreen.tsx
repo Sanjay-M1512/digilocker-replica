@@ -38,7 +38,7 @@ export default function MenuScreen() {
         style: "destructive",
         onPress: async () => {
           await AsyncStorage.clear();
-          router.replace("/(tabs)/HomeScreen");  // ⭐ Redirect to HomeScreen
+          router.replace("/");
         },
       },
     ]);
